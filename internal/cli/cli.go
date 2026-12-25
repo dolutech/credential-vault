@@ -16,7 +16,8 @@ import (
 )
 
 // Version is the current version of credential-vault.
-const Version = "0.3.0"
+// It is a var so release builds can override it with -ldflags "-X".
+var Version = "0.3.1"
 
 // Shared bufio reader for all CLI input — avoids multiple buffered readers
 // competing for stdin data.
