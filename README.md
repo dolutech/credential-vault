@@ -189,7 +189,7 @@ The vault exposes 4 tools to the AI assistant:
 1. **At rest**: AES-256-GCM + Argon2id (64MB, 3 iterations)
 2. **In transit**: Master password via environment variable (not CLI args, not in `ps`)
 3. **From the LLM**: The vault connects via SSH internally — credentials never leave the process
-4. **SSH host verification**: Server host keys verified against `~/.ssh/known_hosts`
+4. **SSH host verification**: Server host keys verified against `~/.ssh/known_hosts`, fail-closed — the connection is refused if the host key cannot be verified (there is no insecure fallback)
 
 ---
 
@@ -475,7 +475,7 @@ O cofre expõe 4 ferramentas ao assistente de IA:
 1. **Em disco**: AES-256-GCM + Argon2id (64MB, 3 iterações)
 2. **Em trânsito**: Senha mestra via variável de ambiente (não em argumentos CLI, não no `ps`)
 3. **Do LLM**: O cofre conecta via SSH internamente — as credenciais nunca saem do processo
-4. **Verificação de host SSH**: Chaves de host dos servidores verificadas contra `~/.ssh/known_hosts`
+4. **Verificação de host SSH**: Chaves de host dos servidores verificadas contra `~/.ssh/known_hosts`, fail-closed — a conexão é recusada se a chave de host não puder ser verificada (não há fallback inseguro)
 
 ---
 

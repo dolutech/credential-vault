@@ -6,7 +6,7 @@ This guide describes how to configure **credential-vault** as an MCP server in y
 
 ## Prerequisites
 
-1. Go 1.24+ installed
+1. Go 1.26+ installed
 2. An MCP-compatible AI assistant — supported:
    - [opencode](https://opencode.ai)
    - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
@@ -559,7 +559,7 @@ Este guia descreve como configurar o **credential-vault** como um servidor MCP n
 
 ## Pré-requisitos
 
-1. Go 1.24+ instalado
+1. Go 1.26+ instalado
 2. Um assistente de IA compatível com MCP — suportados:
    - [opencode](https://opencode.ai)
    - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
