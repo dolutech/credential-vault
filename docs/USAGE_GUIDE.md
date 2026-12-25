@@ -488,13 +488,28 @@ The server credentials might be wrong or the server is unreachable:
 
 ### SSH host key verification failed
 
-If the server's host key is not in `~/.ssh/known_hosts`, connect manually first:
+Host key verification is fail-closed: the vault refuses to connect, and never sends
+the stored credentials, when the server's host key cannot be verified against
+`~/.ssh/known_hosts`. It never falls back to skipping verification.
+
+If the error says `known_hosts ... does not exist` or `is not recorded`, connect
+manually once so OpenSSH records the host key:
 ```bash
 ssh -p 22 root@192.168.1.10
 # Type "yes" to accept the host key
 ```
 
 Then the vault will be able to verify it automatically.
+
+If the error says `does not match`, the server presented a key different from the
+recorded one. If the server was legitimately re-keyed, remove the old entry
+(`ssh-keygen -R ...`) and connect manually; otherwise treat it as a possible
+man-in-the-middle attack. A key marked `@revoked` in `known_hosts` is always refused.
+
+The vault negotiates the host key type that is recorded for the server, so servers
+that offer several host keys (e.g. ECDSA and Ed25519) work as long as one recorded
+key matches. Unknown key type lines in `known_hosts` (for example newer algorithms
+written by OpenSSH 10.6+) are ignored without disabling verification.
 
 ---
 
@@ -1009,13 +1024,29 @@ As credenciais do servidor podem estar erradas ou o servidor inacessível:
 
 ### Falha na verificação de chave de host SSH
 
-Se a chave de host do servidor não estiver em `~/.ssh/known_hosts`, conecte manualmente primeiro:
+A verificação de chave de host é fail-closed: o cofre recusa a conexão, e nunca envia
+as credenciais guardadas, quando a chave de host do servidor não puder ser verificada
+contra `~/.ssh/known_hosts`. Nunca há fallback para ignorar a verificação.
+
+Se o erro disser `known_hosts ... does not exist` ou `is not recorded`, conecte
+manualmente uma vez para que o OpenSSH registre a chave de host:
 ```bash
 ssh -p 22 root@192.168.1.10
 # Digite "yes" para aceitar a chave de host
 ```
 
 Depois o cofre conseguirá verificá-la automaticamente.
+
+Se o erro disser `does not match`, o servidor apresentou uma chave diferente da
+registrada. Se o servidor foi legitimamente re-chaveado, remova a entrada antiga
+(`ssh-keygen -R ...`) e conecte manualmente; caso contrário, trate como um possível
+ataque man-in-the-middle. Uma chave marcada como `@revoked` no `known_hosts` é sempre recusada.
+
+O cofre negocia o tipo de chave de host que está registrado para o servidor, então
+servidores que oferecem várias chaves de host (ex.: ECDSA e Ed25519) funcionam desde
+que uma das chaves registradas corresponda. Linhas com tipo de chave desconhecido no
+`known_hosts` (por exemplo algoritmos mais novos gravados pelo OpenSSH 10.6+) são
+ignoradas sem desligar a verificação.
 
 ---
 
